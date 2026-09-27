@@ -1,17 +1,18 @@
+#!/usr/bin/env bun
 import { getArgs, start, stop, terminal } from "./terminal";
 import { EFFECTS, KEYS } from "./variables";
 import { speedTest } from "./modules/speed-test";
-import { downloader, ytDownloader } from "./modules/yt-downloader";
+import { ytDownloader } from "./modules/yt-downloader";
 import { render } from "./render";
 
 type MenuItem = {
   heading: string;
 } & (
-  | {
+    | {
       options: Record<string, MenuItem>;
     }
-  | { util: () => Promise<any> }
-);
+    | { util: () => Promise<any> }
+  );
 
 // TODO: implement going back logic with multiple screens
 const MENU: MenuItem = {
